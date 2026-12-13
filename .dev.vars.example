@@ -1,0 +1,23 @@
+# Copia questo file in .dev.vars (escluso da git) e riempi i valori. Mai nel codice, mai su git.
+#   cp .dev.vars.example .dev.vars && chmod 600 .dev.vars
+# Caricali su Cloudflare con `npx wrangler secret bulk .dev.vars` (tutti insieme)
+# oppure con `npx wrangler secret put NOME` (uno alla volta).
+# L'ordine è lo stesso della GUIDA, sezione 7.2.
+
+# Token dell'utente di sistema del portfolio business di Meta (non scade).
+IG_ACCESS_TOKEN=""
+
+# Chiave segreta dell'app Meta (Impostazioni dell'app → Di base). Serve a verificare la firma dei webhook.
+META_APP_SECRET=""
+
+# Una stringa casuale a tua scelta, da incollare anche nella configurazione del webhook su Meta.
+WEBHOOK_VERIFY_TOKEN=""
+
+# Almeno 32 caratteri casuali, per esempio con il comando `node` della guida, sezione 7.2:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+# Non cambiarlo mai dopo l'avvio: renderebbe inutilizzabili la password salvata e la verifica in due passaggi.
+AUTH_PEPPER=""
+
+# Password iniziale della dashboard: almeno 12 caratteri, altrimenti la dashboard non ti fa entrare.
+# Dopo il primo accesso cambiala dalla pagina Sicurezza.
+DASHBOARD_PASSWORD=""

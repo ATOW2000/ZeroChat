@@ -1,0 +1,44 @@
+// Copia questo file in wrangler.jsonc (escluso da git) e metti i tuoi valori al posto di <...>.
+//   cp wrangler.example.jsonc wrangler.jsonc
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "zerochat",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+
+  // Un solo indirizzo pubblico: un sottodominio di un tuo dominio gestito da Cloudflare.
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "<bot.example.com>", "custom_domain": true }
+  ],
+
+  // Dati dell'account Instagram (non segreti).
+  "vars": {
+    "IG_ACCOUNT_ID": "<numero dell'account Instagram, vedi GUIDA 7.3>",
+    "IG_USERNAME": "<nome utente Instagram, senza @>",
+    "GRAPH_API_VERSION": "v27.0"
+  },
+
+  // Database SQLite gestito da Cloudflare (D1). L'ID lo stampa `npx wrangler d1 create zerochat`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zerochat",
+      "database_id": "<ID del database D1>",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Ogni minuto: coda + (ogni 5 minuti) controllo di riserva. Ogni notte: pulizia dati oltre 90 giorni.
+  // Il secondo valore deve restare uguale a CLEANUP_CRON in src/index.ts ("17 3 * * *"):
+  // se sono diversi, la pulizia notturna non parte mai.
+  "triggers": {
+    "crons": ["* * * * *", "17 3 * * *"]
+  },
+
+  // Log consultabili dalla dashboard di Cloudflare.
+  "observability": { "enabled": true }
+
+  // Segreti (non in questo file, caricati con `npx wrangler secret`):
+  // META_APP_SECRET, WEBHOOK_VERIFY_TOKEN, IG_ACCESS_TOKEN, DASHBOARD_PASSWORD, AUTH_PEPPER
+}

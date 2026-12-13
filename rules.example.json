@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Guida gratuita",
+    "keywords": ["GUIDE"],
+    "match_type": "contains",
+    "comments": true,
+    "dms": true,
+    "posts": [],
+    "message": "Ciao! 👋 Ecco la guida che hai chiesto:",
+    "button_title": "Scarica la guida",
+    "button_url": "https://example.com",
+    "follow_up": "Seguici per non perderti i prossimi contenuti 😉",
+    "success_replies": ["Inviato 📩", "Controlla i DM 📩", "Te l'ho mandata in privato ✨"],
+    "fallback_replies": ["@{username} non riesco a scriverti in privato: mandami un DM con la parola {keyword} e te la invio subito 📩"],
+    "enabled": true
+  }
+]

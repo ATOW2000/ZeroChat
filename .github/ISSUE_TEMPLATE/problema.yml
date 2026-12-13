@@ -1,0 +1,39 @@
+name: Segnala un problema
+description: Qualcosa non funziona nel bot o nella guida.
+title: "[Problema] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Non incollare mai token, chiavi, password o il contenuto di `.dev.vars`.**
+        Se devi mostrare un messaggio di errore, prima togli eventuali chiavi.
+        Non incollare contenuti o export del database, né nomi utente o testi di altre persone presi dal registro.
+
+        Per un problema di sicurezza non usare questo modulo: segui le istruzioni nel file `SECURITY.md` del progetto.
+  - type: textarea
+    id: cosa-facevi
+    attributes:
+      label: Cosa stavi facendo?
+      description: Per esempio "stavo pubblicando il bot" oppure "ho commentato un post con la parola chiave".
+    validations:
+      required: true
+  - type: input
+    id: passo-guida
+    attributes:
+      label: A quale passo della guida eri?
+      description: Per esempio "Parte 8.4". Lascia vuoto se il bot era già installato.
+  - type: textarea
+    id: cosa-hai-visto
+    attributes:
+      label: Cosa è successo?
+      description: Il messaggio di errore oppure cosa vedi nella dashboard o nel terminale. Togli token e chiavi.
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Che computer usi?
+      options:
+        - macOS
+        - Windows
+        - Linux

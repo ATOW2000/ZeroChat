@@ -1,0 +1,23 @@
+# Segreti
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+*.env
+
+# Configurazione con i dati del proprio account (si parte da wrangler.example.jsonc)
+wrangler.jsonc
+wrangler.toml
+wrangler.json
+
+# Export del database (possono contenere dati personali); le migrazioni invece si pubblicano
+*.sql
+!migrations/*.sql
+
+# Generati
+node_modules/
+.wrangler/
+dist/
+*.log
+.DS_Store
+
